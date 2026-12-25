@@ -1,97 +1,19 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JARVIS AI</title>
+<title>JARVIS Test</title>
 <style>
 body {
   background: #07111f;
   color: #00d9ff;
-  font-family: Arial, sans-serif;
   text-align: center;
-  padding: 35px 15px;
-}
-#output {
-  background: #10243a;
-  color: white;
-  padding: 20px;
-  margin: 20px auto;
-  max-width: 600px;
-  min-height: 100px;
-  border-radius: 12px;
-  white-space: pre-wrap;
-}
-input {
-  width: 65%;
-  padding: 14px;
-  border-radius: 8px;
-}
-button {
-  padding: 14px;
-  background: #00bde8;
-  border: none;
-  border-radius: 8px;
+  font-family: Arial;
+  padding-top: 100px;
 }
 </style>
 </head>
 <body>
-<h1>J.A.R.V.I.S</h1>
-<p>PERSONAL AI SYSTEM</p>
-<p>Status: <span id="status">READY</span></p>
-
-<div id="output">Hello! I am JARVIS. Ask me something.</div>
-
-<input id="message" placeholder="Type your question">
-<button id="send">SEND</button>
-
-<script>
-const API = "https://jarvisbrain.tanishqchaurasia29.workers.dev";
-
-async function askJarvis() {
-  const input = document.getElementById("message");
-  const output = document.getElementById("output");
-  const status = document.getElementById("status");
-  const message = input.value.trim();
-
-  if (!message) return;
-
-  output.textContent = "JARVIS is thinking...";
-  status.textContent = "CONNECTING";
-
-  try {
-    const response = await fetch(API, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({message})
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Request failed");
-    }
-
-    output.textContent =
-      data.response ||
-      data.result?.response ||
-      data.choices?.[0]?.message?.content ||
-      JSON.stringify(data);
-
-    status.textContent = "ONLINE";
-    input.value = "";
-  } catch (error) {
-    output.textContent = "Error: " + error.message;
-    status.textContent = "ERROR";
-  }
-}
-
-document.getElementById("send").addEventListener("click", askJarvis);
-document.getElementById("message").addEventListener("keydown", event => {
-  if (event.key === "Enter") askJarvis();
-});
-</script>
+<h1>JARVIS SYSTEM ONLINE</h1>
+<p>Your website is working!</p>
 </body>
 </html>
-
