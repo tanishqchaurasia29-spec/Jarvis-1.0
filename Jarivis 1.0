@@ -13,45 +13,38 @@ body {
   text-align: center;
   padding: 35px 15px;
 }
-h1 { font-size: 38px; }
-#chat {
-  max-width: 600px;
-  margin: 30px auto;
-}
 #output {
-  color: white;
   background: #10243a;
-  padding: 18px;
-  min-height: 130px;
+  color: white;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  min-height: 100px;
   border-radius: 12px;
-  text-align: left;
   white-space: pre-wrap;
 }
-input, button {
-  box-sizing: border-box;
+input {
+  width: 65%;
   padding: 14px;
-  margin-top: 12px;
   border-radius: 8px;
-  font-size: 16px;
 }
-input { width: 70%; }
 button {
+  padding: 14px;
   background: #00bde8;
-  border: 0;
-  cursor: pointer;
+  border: none;
+  border-radius: 8px;
 }
 </style>
 </head>
 <body>
 <h1>J.A.R.V.I.S</h1>
 <p>PERSONAL AI SYSTEM</p>
-<p>AI CONNECTION: <span id="status">READY</span></p>
+<p>Status: <span id="status">READY</span></p>
 
-<div id="chat">
-  <div id="output">Hello! I am JARVIS. How can I help you?</div>
-  <input id="message" placeholder="Ask JARVIS anything...">
-  <button id="send">SEND</button>
-</div>
+<div id="output">Hello! I am JARVIS. Ask me something.</div>
+
+<input id="message" placeholder="Type your question">
+<button id="send">SEND</button>
 
 <script>
 const API = "https://jarvisbrain.tanishqchaurasia29.workers.dev";
@@ -66,40 +59,37 @@ async function askJarvis() {
 
   output.textContent = "JARVIS is thinking...";
   status.textContent = "CONNECTING";
-  document.getElementById("send").disabled = true;
 
   try {
-    const res = await fetch(API, {
+    const response = await fetch(API, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message })
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message})
     });
 
-    const data = await res.json();
+    const data = await response.json();
 
-    if (!res.ok) {
+    if (!response.ok) {
       throw new Error(data.error || "Request failed");
     }
 
     output.textContent =
       data.response ||
+      data.result?.response ||
       data.choices?.[0]?.message?.content ||
       JSON.stringify(data);
 
     status.textContent = "ONLINE";
     input.value = "";
   } catch (error) {
-    output.textContent = "Connection error: " + error.message;
+    output.textContent = "Error: " + error.message;
     status.textContent = "ERROR";
-  } finally {
-    document.getElementById("send").disabled = false;
   }
 }
 
 document.getElementById("send").addEventListener("click", askJarvis);
-
-document.getElementById("message").addEventListener("keydown", e => {
-  if (e.key === "Enter") askJarvis();
+document.getElementById("message").addEventListener("keydown", event => {
+  if (event.key === "Enter") askJarvis();
 });
 </script>
 </body>
